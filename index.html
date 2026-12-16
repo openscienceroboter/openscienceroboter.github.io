@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROSA · Robot for Open Science &amp; Access · Universität Luzern</title>
+<meta name="description" content="ROSA ist der Open-Science-Roboter der Universität Luzern. Hier erzählt sie, warum es sie gibt, wie sie sicher unterwegs ist, und führt ihr Logbuch.">
+<link rel="icon" href="assets/rosa.svg" type="image/svg+xml">
+<!-- Besucherzähler: GoatCounter-Code eintragen (z. B. content="rosa-unilu"). Leer = kein Zähler, keine Verbindung zu GoatCounter. -->
+<meta name="goatcounter" content="">
+<!-- Anonymes Feedback-Formular (optional): Link eintragen, z. B. content="https://…". Leer = kein Knopf. -->
+<meta name="feedback-form" content="">
+<style>
+  @font-face { font-family: "Hanken Grotesk"; src: url("assets/fonts/hanken-grotesk-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Hanken Grotesk"; src: url("assets/fonts/hanken-grotesk-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Hanken Grotesk"; src: url("assets/fonts/hanken-grotesk-latin-600-normal.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
+  :root {
+    --bg: #FBF8F6;
+    --ink: #22252B;
+    --muted: #5E6470;
+    --line: #E7E1DD;
+    --rosa: #D63C73;
+    --rosa-soft: #FBE7EE;
+    --rosa-text: #BE2C5E;
+    --yellow: #FAF39A;
+    --dark: #3F4247;
+    --card: #FFFFFF;
+    --max: 980px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Hanken Grotesk", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    font-size: 18px; line-height: 1.6;
+  }
+  a { color: var(--rosa-text); text-underline-offset: 3px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* Kopfzeile */
+  .top { background: var(--dark); position: sticky; top: 0; z-index: 10; }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+  .brands { display: flex; align-items: center; gap: 16px; }
+  .unilu-wrap { display: flex; align-items: center; padding-right: 16px; border-right: 1px solid rgba(255,255,255,.25); }
+  .unilu-wrap[hidden] { display: none; }
+  .unilu { height: 34px; width: auto; display: block; }
+  .brand { display: flex; align-items: flex-end; gap: 12px; text-decoration: none; }
+  .brand img { width: auto; display: block; }
+  .brand .wm { height: 24px; }
+  .brand .tagline { height: 14px; margin-bottom: -3px; }
+  @media (max-width: 1040px) { .brand .tagline { display: none; } }
+  nav { flex: none; white-space: nowrap; }
+  nav a { color: #DADDE2; text-decoration: none; margin-left: 14px; font-size: 15px; }
+  nav a:hover { color: var(--yellow); }
+
+  /* Hero */
+  .hero { padding: 56px 0 0; }
+  .sticker { display: inline-block; background: var(--dark); padding: 10px 16px 9px; border-radius: 10px;
+             box-shadow: 0 0 0 4px #FFFFFF, 0 6px 14px rgba(0,0,0,.18); transform: rotate(-7deg); }
+  .hero .wrap { position: relative; }
+  @media (min-width: 900px) { .sticker { position: absolute; right: 24px; top: 92px; } }
+  @media (max-width: 899px) { .sticker { margin: 26px 0 0 4px; } }
+  .sticker img { height: 22px; width: auto; display: block; }
+  .eyebrow { font-size: 14px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--rosa-text); margin: 0 0 8px; }
+  h1 { font-size: clamp(42px, 6.4vw, 68px); line-height: 1.05; margin: 0 0 16px; letter-spacing: -.01em; font-weight: 600; }
+  .lead { font-size: 21px; color: var(--muted); max-width: 640px; margin: 0; }
+  .stage { position: relative; height: 270px; margin-top: 24px; overflow: hidden;
+           background: linear-gradient(180deg, var(--bg) 0%, var(--rosa-soft) 100%); border-bottom: 3px solid var(--dark); }
+  .walker { position: absolute; bottom: -4px; left: -340px; width: 300px; animation: walk 24s linear infinite; }
+  .walker svg { width: 100%; height: auto; display: block; }
+  @keyframes walk { from { left: -340px; } to { left: 100%; } }
+  .bubble { position: absolute; left: 150px; top: -46px; background: #fff; border: 2px solid var(--ink); border-radius: 16px;
+            padding: 6px 14px; font-size: 15px; font-weight: 600; white-space: nowrap; transition: opacity .4s; }
+  .bubble::after { content: ""; position: absolute; left: 22px; bottom: -9px; width: 14px; height: 14px; background: #fff;
+                   border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); }
+  @media (prefers-reduced-motion: reduce) {
+    .walker { animation: none; left: 50%; transform: translateX(-50%); }
+  }
+
+  /* Abschnitte */
+  section { padding: 64px 0 8px; }
+  h2 { font-size: 34px; line-height: 1.2; margin: 0 0 20px; font-weight: 600; }
+  .prose p { max-width: 700px; margin: 0 0 16px; }
+  .quote { font-size: 25px; font-weight: 500; border-left: 5px solid var(--rosa); padding: 4px 0 4px 20px; margin: 28px 0 0; max-width: 700px; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; margin: 8px 0 24px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 20px; font-weight: 600; }
+  .card p { margin: 0; color: var(--muted); font-size: 16px; }
+  .card .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--rosa); margin-right: 8px; transform: translateY(-1px); }
+  .ok { background: var(--dark); color: #fff; border-radius: 16px; padding: 22px 24px; margin: 0 0 16px; }
+  .ok strong { color: var(--yellow); }
+  .closed { color: var(--muted); font-size: 16px; max-width: 700px; }
+
+  /* Knöpfe und Beratung */
+  .cta { margin: 26px 0 0; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--rosa-text); color: #FFFFFF; text-decoration: none;
+         font-weight: 600; font-size: 16px; line-height: 1.2; padding: 11px 20px; border-radius: 999px; transition: background .15s; }
+  .btn:hover { background: #9F2450; }
+  .btn:focus-visible { outline: 3px solid var(--dark); outline-offset: 3px; }
+  .intro { color: var(--muted); max-width: 700px; margin: -6px 0 22px; }
+  .linkcards .card { display: flex; flex-direction: column; }
+  .linkcards .card p { margin-bottom: 20px; }
+  .linkcards .btn { margin-top: auto; align-self: flex-start; }
+  .src { display: block; font-size: 14px; color: var(--muted); margin-top: 12px; }
+
+  .btn-ghost { background: transparent; color: var(--dark); box-shadow: inset 0 0 0 2px var(--dark); }
+  .btn-ghost:hover { background: var(--dark); color: #FFFFFF; }
+  [hidden] { display: none !important; }
+  .fb { display: flex; flex-wrap: wrap; gap: 12px; margin: 4px 0 12px; }
+
+  /* Logbuch */
+  .count { color: var(--muted); margin: -8px 0 18px; }
+  table.log { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; font-size: 16px; }
+  .log th { text-align: left; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: #F6F1EE; padding: 12px 16px; }
+  .log td { padding: 14px 16px; border-top: 1px solid var(--line); vertical-align: top; }
+  .log td.date { white-space: nowrap; font-weight: 600; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--rosa-text); background: var(--rosa-soft); border-radius: 99px; padding: 1px 9px; margin-left: 6px; }
+  .empty { color: var(--muted); }
+  @media (max-width: 720px) {
+    body { font-size: 17px; }
+    nav { display: none; }
+    .unilu { height: 28px; }
+    .brand .wm { height: 20px; }
+    .walker { width: 230px; }
+    .sticker img { height: 18px; }
+    .stage { height: 220px; }
+    table.log, .log tbody, .log tr, .log td { display: block; width: 100%; }
+    .log thead { display: none; }
+    .log tr { border-top: 1px solid var(--line); padding: 10px 0; }
+    .log td { border: 0; padding: 4px 16px; }
+    .log td::before { content: attr(data-label); display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  }
+
+  .sources li { margin-bottom: 8px; }
+  footer { margin-top: 80px; background: var(--dark); color: #DADDE2; padding: 44px 0 52px; font-size: 15px; }
+  footer p { margin: 0 0 6px; }
+  footer a { color: var(--yellow); }
+  .foot { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; }
+  .os-logo { width: 250px; height: auto; display: block; }
+  .foot > div:not(.foot-logos) { flex: 1; min-width: 300px; }
+  .foot-logos { display: flex; flex-direction: column; gap: 22px; }
+  .unilu-foot { height: 44px; width: auto; display: block; }
+  .visits { font-size: 17px; color: #FFFFFF; margin-bottom: 12px !important; }
+  .visits strong { color: var(--yellow); font-weight: 600; }
+  .src a { color: var(--muted); }
+  .hashtag { height: 22px; width: auto; display: block; margin: 2px 0 16px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brands">
+      <a class="unilu-wrap" href="https://www.unilu.ch/forschung/open-science/uebersicht/"><img class="unilu" src="assets/open-science-zentralschweiz.png" alt="Open Science Zentralschweiz" onerror="this.parentNode.hidden=true;"></a>
+      <a class="brand" href="#"><img class="wm" src="assets/rosa-schriftzug.png" alt="ROSA"><img class="tagline" src="assets/rosa-untertitel.png" alt="Robot for Open Science and Access"></a>
+    </div>
+    <nav aria-label="Seitennavigation">
+      <a href="#warum">Über mich</a>
+      <a href="#sicher">Sicherheit</a>
+      <a href="#beratung">Beratung</a>
+      <a href="#logbuch">Logbuch</a>
+      <a href="#quellen">Quellen</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Robot for Open Science &amp; Access</p>
+      <h1>Hallo, ich bin ROSA.</h1>
+      <p class="lead">Ich bin ein vierbeiniger Roboter und mache Open Science an der Universität Luzern sichtbar. Ich werde ferngesteuert, laufe offline und nehme nichts auf.</p>
+      <p class="cta"><a class="btn" href="#beratung">Mit einem Menschen sprechen <span aria-hidden="true">↓</span></a></p>
+      <div class="sticker"><img src="assets/weareopenscience.png" alt="#weareopenscience"></div>
+    </div>
+    <div class="stage">
+      <div class="walker">
+        <div class="bubble" id="bubble">Hallo, ich bin ROSA!</div>
+        <svg id="rosa-walk" xmlns="http://www.w3.org/2000/svg" viewBox="78 36 288 212" role="img" aria-label="ROSA, ein vierbeiniger Roboter mit rosa Weste und dem Logo von Open Science Zentralschweiz"><title>ROSA, ein vierbeiniger Roboter mit rosa Weste und dem Logo von Open Science Zentralschweiz</title>
+  <ellipse cx="205" cy="240" rx="112" ry="6" fill="#000000" opacity="0.08"/>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -2.5;0 0" dur="0.4s" repeatCount="indefinite"/>
+    
+    <g transform="rotate(19 158 134)"><animateTransform attributeName="transform" type="rotate" values="15 158 134;35 158 134;25 158 134;15 158 134" keyTimes="0;0.5;0.75;1" dur="0.8s" begin="-0.00s" repeatCount="indefinite"/>
+      <rect x="149" y="125" width="18" height="58" rx="9" fill="#BFC4CC"/>
+      <g transform="rotate(-42 158 182)"><animateTransform attributeName="transform" type="rotate" values="-43 158 182;-35 158 182;-82 158 182;-43 158 182" keyTimes="0;0.5;0.75;1" dur="0.8s" begin="-0.00s" repeatCount="indefinite"/>
+        <rect x="151" y="175" width="14" height="60" rx="7" fill="#AAB0BA"/>
+        <circle cx="158" cy="234" r="8" fill="#2A2D34"/>
+      </g>
+      <circle cx="158" cy="182" r="7.5" fill="#8D939D"/>
+      <circle cx="158" cy="134" r="11" fill="#8D939D"/>
+    </g>
+    <g transform="rotate(31 262 134)"><animateTransform attributeName="transform" type="rotate" values="15 262 134;35 262 134;25 262 134;15 262 134" keyTimes="0;0.5;0.75;1" dur="0.8s" begin="-0.40s" repeatCount="indefinite"/>
+      <rect x="253" y="125" width="18" height="58" rx="9" fill="#BFC4CC"/>
+      <g transform="rotate(-37 262 182)"><animateTransform attributeName="transform" type="rotate" values="-43 262 182;-35 262 182;-82 262 182;-43 262 182" keyTimes="0;0.5;0.75;1" dur="0.8s" begin="-0.40s" repeatCount="indefinite"/>
+        <rect x="255" y="175" width="14" height="60" rx="7" fill="#AAB0BA"/>
+        <circle cx="262" cy="234" r="8" fill="#2A2D34"/>
+      </g>
+      <circle cx="262" cy="182" r="7.5" fill="#8D939D"/>
+      <circle cx="262" cy="134" r="11" fill="#8D939D"/>
+    </g>
+    <!-- Rumpf -->
+    <rect x="104" y="104" width="10" height="18" rx="4" fill="#E0457B"/>
+    <rect x="110" y="88" width="172" height="64" rx="27" fill="#F4F5F7" stroke="#2A2D34" stroke-width="3"/>
+    <rect x="128" y="132" width="136" height="12" rx="6" fill="#E2E5EA"/>
+    <!-- Kopf -->
+    <line x1="290" y1="72" x2="284" y2="54" stroke="#2A2D34" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="283" cy="51" r="5" fill="#E0457B"/>
+    <rect x="266" y="70" width="82" height="54" rx="22" fill="#F4F5F7" stroke="#2A2D34" stroke-width="3"/>
+    <rect x="296" y="84" width="46" height="22" rx="11" fill="#2A2D34"/>
+    <ellipse cx="311" cy="95" rx="4.5" ry="4.5" fill="#FF9CC0"><animate attributeName="ry" values="4.5;4.5;0.6;4.5" keyTimes="0;0.92;0.96;1" dur="4.2s" repeatCount="indefinite"/></ellipse>
+    <ellipse cx="329" cy="95" rx="4.5" ry="4.5" fill="#FF9CC0"><animate attributeName="ry" values="4.5;4.5;0.6;4.5" keyTimes="0;0.92;0.96;1" dur="4.2s" repeatCount="indefinite"/></ellipse>
+    <!-- Weste -->
+    <rect x="128" y="85" width="136" height="46" rx="13" fill="#E0457B" stroke="#B8325F" stroke-width="2"/>
+    
+      <rect x="134" y="90" width="124" height="36" rx="6" fill="#3F4247"/>
+      <image x="138" y="92" width="116" height="32" preserveAspectRatio="xMidYMid meet" href="assets/open-science-zentralschweiz.png"/>
+    
+    <g transform="rotate(31 146 140)"><animateTransform attributeName="transform" type="rotate" values="15 146 140;35 146 140;25 146 140;15 146 140" keyTimes="0;0.5;0.75;1" dur="0.8s" begin="-0.40s" repeatCount="indefinite"/>
+      <rect x="137" y="131" width="18" height="58" rx="9" fill="#3A3F47"/>
+      <g transform="rotate(-37 146 188)"><animateTransform attributeName="transform" type="rotate" values="-43 146 188;-35 146 188;-82 146 188;-43 146 188" keyTimes="0;0.5;0.75;1" dur="0.8s" begin="-0.40s" repeatCount="indefinite"/>
+        <rect x="139" y="181" width="14" height="60" rx="7" fill="#4B515A"/>
+        <circle cx="146" cy="240" r="8" fill="#2A2D34"/>
+      </g>
+      <circle cx="146" cy="188" r="7.5" fill="#2A2D34"/>
+      <circle cx="146" cy="140" r="11" fill="#2A2D34"/>
+    </g>
+    <g transform="rotate(19 250 140)"><animateTransform attributeName="transform" type="rotate" values="15 250 140;35 250 140;25 250 140;15 250 140" keyTimes="0;0.5;0.75;1" dur="0.8s" begin="-0.00s" repeatCount="indefinite"/>
+      <rect x="241" y="131" width="18" height="58" rx="9" fill="#3A3F47"/>
+      <g transform="rotate(-42 250 188)"><animateTransform attributeName="transform" type="rotate" values="-43 250 188;-35 250 188;-82 250 188;-43 250 188" keyTimes="0;0.5;0.75;1" dur="0.8s" begin="-0.00s" repeatCount="indefinite"/>
+        <rect x="243" y="181" width="14" height="60" rx="7" fill="#4B515A"/>
+        <circle cx="250" cy="240" r="8" fill="#2A2D34"/>
+      </g>
+      <circle cx="250" cy="188" r="7.5" fill="#2A2D34"/>
+      <circle cx="250" cy="140" r="11" fill="#2A2D34"/>
+    </g>
+  </g>
+</svg>
+      </div>
+    </div>
+  </div>
+
+  <section id="warum">
+    <div class="wrap prose">
+      <h2>Warum es mich gibt</h2>
+      <p>Ein Roboter wie ich ist für eine öffentliche Hochschule eigentlich heikel. Sicherheitsforschende haben gezeigt, dass Geräte meiner Bauart über Bluetooth übernommen werden können, im lokalen Netz zu wenig geschützt sind und gern mit den Servern ihres Herstellers sprechen.</p>
+      <p>Dass ich trotzdem hier bin, verdanke ich Open Science. Wegen Forschung, die offen publiziert wurde, kennt mein Team meine Risiken. Und so bin ich ein Risiko, das sich abschätzen lässt.</p>
+      <p>Darum heisse ich, wie ich heisse: Robot for Open Science &amp; Access. Open Access steht für zugängliche Forschung.</p>
+      <p class="quote">Was ihr über meine Risiken wisst, wisst ihr dank Open Science.</p>
+    </div>
+  </section>
+
+  <section id="sicher">
+    <div class="wrap">
+      <h2>Wie ich sicher unterwegs bin</h2>
+      <div class="cards">
+        <div class="card"><h3><span class="dot"></span>Ich laufe offline.</h3><p>Internet bekomme ich nur kurz für Updates, über ein eigenes Mobilfunknetz. Mit dem Netz der Universität habe ich nie Kontakt.</p></div>
+        <div class="card"><h3><span class="dot"></span>Ich werde von Hand gesteuert.</h3><p>Im Schritttempo, immer in Sichtweite und mit Abstand zu euch. Es sind immer zwei Menschen dabei.</p></div>
+        <div class="card"><h3><span class="dot"></span>Ich nehme nichts auf.</h3><p>Keine Fotos, keine Videos, kein Ton. Meine Sensoren brauche ich nur, um nirgends anzustossen.</p></div>
+        <div class="card"><h3><span class="dot"></span>Meine Risiken sind kein Geheimnis.</h3><p>Dank Open Science weiss man, welche Risiken in dieser Technologie stecken. Deshalb kann die Universität sie überhaupt verantwortungsvoll einsetzen.</p></div>
+        <div class="card"><h3><span class="dot"></span>Ich halte sofort an.</h3><p>Wenn etwas nicht stimmt: stoppen, hinsetzen, ausschalten, wegtragen. Das haben wir geübt.</p></div>
+        <div class="card"><h3><span class="dot"></span>Ich halte die Gebäude&shy;sicherheits&shy;richtlinien ein.</h3><p>Wo und wann ich unterwegs bin, ist mit Gebäudemanagement und Sicherheitsdienst abgesprochen. Fluchtwege bleiben frei, und meine Akkus werden nach den Brandschutzregeln geladen.</p></div>
+      </div>
+      <div class="ok">Bevor ich in Betrieb gehen durfte, wurde mein Konzept vom <strong>Rechtsdienst, der Informatik, der Universitätsleitung und dem Sicherheitsdienst</strong> geprüft. Alle ihre Vorgaben sind umgesetzt. Wo es Probleme gab, haben wir Lösungen gefunden.</div>
+      <p class="closed">Was hier bewusst fehlt: mein Softwarestand, meine Funk-Einstellungen und wo ich «schlafe» bzw. mich auflade. Das würde nur Angreifern helfen. So offen wie möglich, so geschlossen wie nötig.</p>
+    </div>
+  </section>
+
+  <section id="beratung">
+    <div class="wrap">
+      <h2>Fragen? Sprecht mit einem Menschen.</h2>
+      <p class="intro">Ich kann vieles, aber beraten kann ich nicht. Das machen die Fachleute der Universität Luzern und der ZHB, ganz persönlich.</p>
+      <div class="cards linkcards">
+        <div class="card"><h3>Forschungsdaten</h3><p>Wie planst, speicherst und teilst du deine Forschungsdaten? Persönliche Beratung zum Forschungsdatenmanagement.</p><a class="btn" href="#beratung" data-m="bWFpbHRvOmxlb25pZS5nYW50ZW5iZWluQHVuaWx1LmNoP3N1YmplY3Q9QW5mcmFnZSUyMCVDMyVCQ2JlciUyMFJPU0ElM0ElMjBGb3JzY2h1bmdzZGF0ZW5tYW5hZ2VtZW50">E-Mail schreiben <span aria-hidden="true">→</span></a><span class="src"><a href="https://www.unilu.ch/forschung/open-science/forschungsdatenmanagement/">Mehr Infos auf unilu.ch</a></span></div>
+        <div class="card"><h3>Open Access</h3><p>Wie wird deine Publikation frei zugänglich, und wer bezahlt das? Persönliche Beratung zu Open Access.</p><a class="btn" href="#beratung" data-m="bWFpbHRvOmRvbWluaWsubWF0dGVyQHpoYmx1emVybi5jaD9zdWJqZWN0PUFuZnJhZ2UlMjAlQzMlQkNiZXIlMjBST1NBJTNBJTIwT3BlbiUyMEFjY2Vzcw==">E-Mail schreiben <span aria-hidden="true">→</span></a><span class="src"><a href="https://www.unilu.ch/forschung/open-science/open-access/">Mehr Infos auf unilu.ch</a></span></div>
+        <div class="card"><h3>Open-Science-Team</h3><p>Das Team der ZHB und der Universität Luzern engagiert sich zusammen mit den Open Science Ambassadoren für Open Science: Kurse, Projekte und der jährliche Open Science Award.</p><a class="btn" href="#beratung" data-m="bWFpbHRvOm9wZW5hY2Nlc3NAemhibHV6ZXJuLmNoP3N1YmplY3Q9QW5mcmFnZSUyMCVDMyVCQ2JlciUyMFJPU0ElM0ElMjBPcGVuJTIwU2NpZW5jZQ==">E-Mail ans Team <span aria-hidden="true">→</span></a><span class="src"><a href="https://www.unilu.ch/forschung/open-science/uebersicht/">Projekte auf unilu.ch</a></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="logbuch">
+    <div class="wrap">
+      <h2>Mein Logbuch</h2>
+      <p class="count" id="log-count">Wann und wo ich war, meine Piloten und was wir gelernt haben.</p>
+      <div id="log-target"><p class="empty">Das Logbuch wird geladen …</p></div>
+    </div>
+  </section>
+
+  <section id="feedback">
+    <div class="wrap">
+      <h2>Wie war's mit mir?</h2>
+      <p class="intro">Habt ihr mich getroffen? Erzählt uns, was euch gefallen hat und was wir besser machen sollen. Kritische Rückmeldungen helfen uns besonders. Selfies und Fotos mit mir sind auch willkommen: einfach an die E-Mail anhängen.</p>
+      <div class="fb">
+        <a class="btn" href="#beratung" data-m="bWFpbHRvOmxlb25pZS5nYW50ZW5iZWluQHVuaWx1LmNoP3N1YmplY3Q9RmVlZGJhY2slMjB6dSUyMFJPU0EmYm9keT1XbyUyMHVuZCUyMHdhbm4lMjBoYWJlJTIwaWNoJTIwUk9TQSUyMGdldHJvZmZlbiUzRiUwQSUwQSUwQVdhcyUyMGhhdCUyMG1pciUyMGdlZmFsbGVuJTNGJTBBJTBBJTBBV2FzJTIwc29sbHRlJTIwYmVzc2VyJTIwd2VyZGVuJTNGJTBBJTBBJTBBRm90byUyMG9kZXIlMjBTZWxmaWUlM0YlMjBHZXJuZSUyMGFscyUyMEFuaGFuZy4lMjBEJUMzJUJDcmZlbiUyMHdpciUyMGVzJTIwdmVyJUMzJUI2ZmZlbnRsaWNoZW4lM0YlMjAlMjhqYSUyMC8lMjBuZWluJTI5JTBB">Feedback oder Foto senden <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" id="fb-form" href="#" hidden>Anonym Feedback geben <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" id="fb-github" href="#" hidden>Öffentlich auf GitHub <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="src fb-note">Per E-Mail sehen wir eure Adresse und nutzen sie nur für die Antwort. Fotos veröffentlichen wir nur, wenn ihr es ausdrücklich erlaubt und alle Abgebildeten einverstanden sind.<span id="fb-github-note" hidden> Auf GitHub ist euer Beitrag für alle sichtbar und braucht ein GitHub-Konto.</span><span id="fb-form-note" hidden> Das Formular fragt nicht nach eurem Namen.</span></p>
+    </div>
+  </section>
+
+  <section id="quellen">
+    <div class="wrap prose">
+      <h2>Zum Nachlesen</h2>
+      <p>Diese offen publizierten Arbeiten haben gezeigt, wo Roboter wie ich verwundbar sind:</p>
+      <ul class="sources">
+        <li>Makris, A. / Finisterre, K.: <a href="https://github.com/Bin4ry/UniPwn">UniPwn</a>, Angriff über Bluetooth, September 2025. Bericht dazu: <a href="https://spectrum.ieee.org/unitree-robot-exploit">IEEE Spectrum</a>.</li>
+        <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-27509">CVE-2026-27509</a>: fehlende Anmeldung bei der Kommunikation im lokalen Netz, Februar 2026.</li>
+        <li>Mayoral-Vilches, V. et al.: <a href="https://arxiv.org/abs/2509.14139">Cybersecurity AI: Humanoid Robots as Attack Vectors</a>, Datenübermittlung an entfernte Server, September 2025.</li>
+        <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-2894">CVE-2025-2894</a>: undokumentierter Fernzugriff beim Vorgängermodell Go1, 2025.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-logos">
+      <img class="os-logo" src="assets/open-science-zentralschweiz.png" alt="Open Science Zentralschweiz">
+      <a href="https://www.unilu.ch"><img class="unilu-foot" src="assets/unilu-logo.png" alt="Universität Luzern"></a>
+    </div>
+    <div>
+      <img class="hashtag" src="assets/weareopenscience.png" alt="#weareopenscience">
+      <p>Diese Projekt-Seite wurde generiert und wird gehostet von der Abteilung Forschungsdatenmanagement &amp; Open Science der <a href="https://www.unilu.ch">Universität Luzern</a>.</p>
+      <p class="visits" id="visits" hidden>Besuche bisher: <strong id="visits-n">…</strong></p>
+      <p><a href="#feedback">Fragen und Kritik</a> sind willkommen. Texte und das Bild von ROSA stehen unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, die Logos sind davon ausgenommen. Zukünftige Erkenntnisse werden auf Zenodo archiviert und in LORY aufgenommen.</p>
+      <p id="privacy-note" hidden>Besuche zählen wir mit GoatCounter: ohne Cookies und ohne persönliche Profile.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // E-Mail-Knöpfe: Adresse steht nicht im Text, das Skript setzt den mailto-Link beim Laden
+  document.querySelectorAll('a[data-m]').forEach(function (a) { try { a.href = atob(a.getAttribute('data-m')); } catch (e) {} });
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var svg = document.getElementById('rosa-walk');
+  if (reduce && svg && svg.pauseAnimations) svg.pauseAnimations();
+
+  // Sprechblase
+  var lines = ['Hallo, ich bin ROSA!', 'Robot for Open Science & Access', 'Ich laufe offline.', 'Ich nehme nichts auf.', 'Dank zugänglicher Forschung.', '#weareopenscience'];
+  var i = 0, bubble = document.getElementById('bubble');
+  if (bubble && !reduce) setInterval(function () {
+    bubble.style.opacity = 0;
+    setTimeout(function () { i = (i + 1) % lines.length; bubble.textContent = lines[i]; bubble.style.opacity = 1; }, 400);
+  }, 3200);
+
+  // Besucherzähler (GoatCounter, ohne Cookies). Nur aktiv, wenn ein Code im meta-Tag steht.
+  var gc = (document.querySelector('meta[name="goatcounter"]') || {}).content || '';
+  gc = gc.trim().replace(/[^a-z0-9-]/gi, '');
+  if (gc) {
+    var base = 'https://' + gc + '.goatcounter.com';
+    var sc = document.createElement('script');
+    sc.async = true; sc.setAttribute('data-goatcounter', base + '/count'); sc.src = 'https://gc.zgo.at/count.js';
+    document.head.appendChild(sc);
+    document.getElementById('privacy-note').hidden = false;
+    fetch(base + '/counter/TOTAL.json').then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) { document.getElementById('visits-n').textContent = d.count; document.getElementById('visits').hidden = false; })
+      .catch(function () {});
+  }
+
+  // Feedback: anonymes Formular, falls eingetragen
+  var ff = ((document.querySelector('meta[name="feedback-form"]') || {}).content || '').trim();
+  if (/^https:\/\//.test(ff)) {
+    var fb = document.getElementById('fb-form'); fb.href = ff; fb.hidden = false; document.getElementById('fb-form-note').hidden = false;
+  }
+  // Feedback: GitHub-Issues, nur wenn die Seite auf github.io läuft
+  var host = location.hostname;
+  if (/\.github\.io$/.test(host)) {
+    var owner = host.split('.')[0], seg = location.pathname.split('/').filter(Boolean)[0];
+    var repo = (seg && !/\.html?$/.test(seg)) ? seg : host;
+    var gh = document.getElementById('fb-github');
+    gh.href = 'https://github.com/' + owner + '/' + repo + '/issues/new?title=' + encodeURIComponent('Feedback zu ROSA');
+    gh.hidden = false; document.getElementById('fb-github-note').hidden = false;
+  }
+
+  // Logbuch aus logbuch.md
+  var target = document.getElementById('log-target'), countEl = document.getElementById('log-count');
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function fmt(d) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d); return m ? m[3] + '.' + m[2] + '.' + m[1] : d; }
+  function parse(md) {
+    var rows = md.split(/\r?\n/).filter(function (l) { return /^\s*\|/.test(l); }).map(function (l) {
+      return l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(function (c) { return c.trim(); });
+    });
+    if (rows.length < 2) return [];
+    var head = rows[0].map(function (h) { return h.toLowerCase(); });
+    return rows.slice(1).filter(function (r) { return !r.every(function (c) { return /^:?-{2,}:?$/.test(c) || c === ''; }); })
+      .map(function (r) { var o = {}; head.forEach(function (h, k) { o[h] = r[k] || ''; }); return o; });
+  }
+  function col(o, keys) { for (var k = 0; k < keys.length; k++) if (o[keys[k]] !== undefined) return o[keys[k]]; return ''; }
+  fetch('logbuch.md', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (md) {
+    var entries = parse(md).map(function (o) {
+      return { datum: col(o, ['datum']), ort: col(o, ['ort']), pilot: col(o, ['pilotin/pilot', 'pilot', 'pilotin']),
+               anlass: col(o, ['anlass']), gelernt: col(o, ['gelernt', 'learnings']) };
+    }).filter(function (e) { return e.datum; });
+    entries.sort(function (a, b) { return a.datum < b.datum ? 1 : -1; });
+    var now = new Date(); var today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    var done = entries.filter(function (e) { return e.datum <= today; }).length;
+    if (!entries.length) { target.innerHTML = '<p class="empty">Noch keine Einsätze eingetragen.</p>'; return; }
+    var html = '<table class="log"><thead><tr><th>Datum</th><th>Ort</th><th>Pilotin/Pilot</th><th>Anlass</th><th>Gelernt</th></tr></thead><tbody>';
+    entries.forEach(function (e) {
+      var planned = e.datum > today ? '<span class="tag">geplant</span>' : '';
+      html += '<tr><td class="date" data-label="Datum">' + esc(fmt(e.datum)) + planned + '</td><td data-label="Ort">' + esc(e.ort) +
+              '</td><td data-label="Pilotin/Pilot">' + (e.pilot ? esc(e.pilot) : '<span class="empty">offen</span>') + '</td><td data-label="Anlass">' + esc(e.anlass) +
+              '</td><td data-label="Gelernt">' + (e.gelernt ? esc(e.gelernt) : '<span class="empty">folgt</span>') + '</td></tr>';
+    });
+    target.innerHTML = html + '</tbody></table>';
+  }).catch(function () {
+    target.innerHTML = '<p class="empty">Das Logbuch liess sich hier nicht laden. Es steht auch direkt in <a href="logbuch.md">logbuch.md</a>.</p>';
+  });
+})();
+</script>
+</body>
+</html>
