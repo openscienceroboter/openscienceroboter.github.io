@@ -142,21 +142,28 @@
   }
 
   .sources li { margin-bottom: 8px; }
-  footer { margin-top: 80px; background: var(--dark); color: #DADDE2; padding: 44px 0 52px; font-size: 15px; }
-  footer p { margin: 0 0 6px; }
+  footer { margin-top: 80px; background: var(--dark); color: #DADDE2; padding: 48px 0 56px; font-size: 15px; line-height: 1.6; }
+  footer p { margin: 0 0 10px; }
   footer a { color: var(--yellow); }
-  .foot { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; }
-  .os-logo { width: 250px; height: auto; display: block; }
-  .foot > div:not(.foot-logos) { flex: 1; min-width: 300px; }
-  .foot-logos { display: flex; flex-direction: column; gap: 22px; }
-  .unilu-foot { height: 44px; width: auto; display: block; }
-  .foot-partners { display: flex; align-items: center; gap: 16px; }
+  .foot-top { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap;
+              padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,.14); }
+  .os-logo { height: 64px; width: auto; display: block; }
+  .foot-partners { display: flex; align-items: center; gap: 20px; }
+  .foot-partners a { display: block; }
   .foot-partners .sep { width: 1px; height: 40px; background: rgba(255,255,255,.3); }
-  .zhb-foot { height: 24px; width: auto; display: block; }
+  .unilu-foot { height: 42px; width: auto; display: block; }
+  .zhb-foot { height: 22px; width: auto; display: block; }
+  .foot-body { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; padding-top: 32px; }
+  .foot-body p:last-child { margin-bottom: 0; }
+  @media (max-width: 720px) {
+    .foot-top { flex-direction: column; align-items: flex-start; gap: 24px; }
+    .os-logo { height: 56px; }
+    .foot-body { grid-template-columns: 1fr; gap: 16px; }
+  }
   .visits { font-size: 17px; color: #FFFFFF; margin-bottom: 12px !important; }
   .visits strong { color: var(--yellow); font-weight: 600; }
   .src a { color: var(--muted); }
-  .hashtag { height: 22px; width: auto; display: block; margin: 2px 0 16px; }
+  .hashtag { height: 22px; width: auto; display: block; margin: 0 0 14px; }
 </style>
 </head>
 <body>
@@ -319,7 +326,7 @@
       </div>
       <div class="controls">
         <button class="pause" id="rosa-pause" type="button">ROSA anhalten</button>
-        <button class="pause" id="rosa-trick-btn" type="button">Männchen machen</button>
+        <button class="pause" id="rosa-trick-btn" type="button">Kunststück machen</button>
       </div>
     </div>
   </div>
@@ -346,7 +353,7 @@
         <div class="card"><h3><span class="dot"></span>Ich halte die Gebäude&shy;sicherheits&shy;richtlinien ein.</h3><p>Wo und wann ich unterwegs bin, ist mit Gebäudemanagement und Sicherheitsdienst abgesprochen. Fluchtwege bleiben frei, und meine Akkus werden nach den Brandschutzregeln geladen.</p></div>
       </div>
       <div class="ok">Bevor ich in Betrieb gehen durfte, wurde mein Konzept vom <strong>Rechtsdienst, der Informatik, der Universitätsleitung und dem Sicherheitsdienst</strong> geprüft. Alle ihre Vorgaben sind umgesetzt. Wo es Probleme gab, haben wir Lösungen gefunden.</div>
-      <p class="closed">Was hier bewusst fehlt: mein Softwarestand, meine Funk-Einstellungen und wo ich «schlafe» bzw. mich auflade. Das würde nur Angreifern helfen. So offen wie möglich, so geschlossen wie nötig.</p>
+      <p class="closed">Was hier bewusst fehlt: mein Softwarestand, meine Funk-Einstellungen und wo ich «schlafe» bzw. mich auflade. Solche Informationen helfen Hackingangriffen. Dieses Logbuch und die ganze Projektseite stehen hinter dem bekannten Motto von Open Science: So offen wie möglich, so geschlossen wie nötig.</p>
     </div>
   </section>
 
@@ -386,7 +393,7 @@
   <section id="quellen">
     <div class="wrap prose">
       <h2>Zum Nachlesen</h2>
-      <p>Diese offen publizierten Arbeiten haben gezeigt, wo Roboter wie ich verwundbar sind:</p>
+      <p>Diese offen publizierten Arbeiten haben gezeigt, welche sicherheitstechnischen Risiken mit dem Einsatz eines spezifischen Roboterhundes verbunden sind:</p>
       <ul class="sources">
         <li>Makris, A. / Finisterre, K.: <a href="https://github.com/Bin4ry/UniPwn">UniPwn</a>, Angriff über Bluetooth, September 2025. Bericht dazu: <a href="https://spectrum.ieee.org/unitree-robot-exploit">IEEE Spectrum</a>.</li>
         <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-27509">CVE-2026-27509</a>: fehlende Anmeldung bei der Kommunikation im lokalen Netz, Februar 2026.</li>
@@ -398,8 +405,8 @@
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <div class="foot-logos">
+  <div class="wrap">
+    <div class="foot-top">
       <img class="os-logo" src="assets/open-science-zentralschweiz.png" alt="Open Science Zentralschweiz">
       <div class="foot-partners">
         <a href="https://www.unilu.ch"><img class="unilu-foot" src="assets/unilu-logo.png" alt="Universität Luzern"></a>
@@ -407,12 +414,18 @@
         <a href="https://www.zhbluzern.ch"><img class="zhb-foot" src="assets/zhb-logo.png" alt="ZHB Luzern"></a>
       </div>
     </div>
-    <div>
-      <img class="hashtag" src="assets/weareopenscience.png" alt="#weareopenscience">
-      <p>Diese Projekt-Seite wurde generiert und wird gehostet von der Abteilung Forschungsdatenmanagement &amp; Open Science der <a href="https://www.unilu.ch">Universität Luzern</a>.</p>
-      <p class="visits" id="visits" hidden>Besuche bisher: <strong id="visits-n">…</strong></p>
-      <p><a href="#feedback">Fragen und Kritik</a> sind willkommen. Texte und das Bild von ROSA stehen unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, die Logos sind davon ausgenommen. Zukünftige Erkenntnisse werden auf Zenodo archiviert und in LORY aufgenommen.</p>
-      <p id="privacy-note" hidden>Besuche zählen wir mit GoatCounter: ohne Cookies und ohne persönliche Profile.</p>
+    <div class="foot-body">
+      <div>
+        <img class="hashtag" src="assets/weareopenscience.png" alt="#weareopenscience">
+        <p>Diese Projekt-Seite wurde generiert und wird gehostet von der Abteilung Forschungsdatenmanagement &amp; Open Science der <a href="https://www.unilu.ch">Universität Luzern</a>.</p>
+      </div>
+      <div>
+        <p class="visits" id="visits" hidden>Besuche bisher: <strong id="visits-n">…</strong></p>
+        <p><a href="#feedback">Fragen und Kritik</a> sind willkommen.</p>
+        <p>Texte und das Bild von ROSA stehen unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, die Logos sind davon ausgenommen.</p>
+        <p>Zukünftige Erkenntnisse werden auf Zenodo archiviert und in LORY aufgenommen.</p>
+        <p id="privacy-note" hidden>Besuche zählen wir mit GoatCounter: ohne Cookies und ohne persönliche Profile.</p>
+      </div>
     </div>
   </div>
 </footer>

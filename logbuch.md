@@ -5,5 +5,5 @@ Neuer Einsatz: eine neue Zeile in die Tabelle schreiben. Datum immer als JJJJ-MM
 | Datum | Ort | Pilotin/Pilot | Anlass | Gelernt |
 | --- | --- | --- | --- | --- |
 | 2026-12-17 | Universität Luzern, Erdgeschoss | Leonie Gantenbein | Launch: mein erster Auftritt vor Publikum | |
-| 2026-12-16 | Universität Luzern | | Testgang durch die Universität | |
-| 2026-12-15 | Universität Luzern | | Testgang durch die Universität | |
+| 2026-12-16 | Universität Luzern | Leonie Gantenbein | Testgang durch die Universität | ROSA lernt bereits einige Leute kennen. Der Sicherheitsabstand zu den Menschen wird eingehalten und bewährt sich. |
+| 2026-12-15 | Universität Luzern | Leonie Gantenbein | Übungen im Büro | Eine sichere API-Verbindung ohne Internet ist möglich. Das linke Hinterbein neigt zur Überhitzung. |
