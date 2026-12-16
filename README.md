@@ -14,13 +14,13 @@ Jede Änderung bleibt im Versionsverlauf von GitHub sichtbar. Das ist unser Änd
 
 Für die Adresse `https://openscienceroboter.github.io`: auf GitHub ein Konto oder eine Organisation «openscienceroboter» anlegen und darin ein öffentliches Repository mit genau dem Namen `openscienceroboter.github.io`. Dann Settings → Pages → Source: «Deploy from a branch», Branch: `main`, Ordner: `/ (root)` → Save.
 
-## Logo der Universität Luzern
+## Logos der Universität Luzern und der ZHB
 
-Oben links steht das Logo der Universität Luzern in Weiss (`assets/unilu-logo.png`), weil die Kopfzeile dunkelgrau ist.
+Unten in der Fusszeile stehen die Logos der Universität Luzern und der ZHB Luzern in Weiss (`assets/unilu-logo.png`, `assets/zhb-logo.png`), weil die Fusszeile dunkelgrau ist.
 
 ## Logos
 
-In `assets/` liegen das Logo von Open Science Zentralschweiz (auch auf ROSAs Weste), der ROSA-Schriftzug und #weareopenscience. Alle sind gelb und brauchen einen dunklen Hintergrund, auf der Webseite Dunkelgrau (#3F4247).
+In `assets/` liegen das Logo von Open Science Zentralschweiz (oben links und auf ROSAs Weste) und #weareopenscience. Alle sind gelb und brauchen einen dunklen Hintergrund, auf der Webseite Dunkelgrau (#3F4247).
 
 ## Besucherzähler
 
